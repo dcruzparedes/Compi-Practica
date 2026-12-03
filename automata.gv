@@ -1,0 +1,125 @@
+digraph INITIAL {
+		rankdir=LR;
+		concentrate=true;
+		node [fontname="ArialNarrow"];
+		edge [fontname="Courier"];
+
+		init [root=true,peripheries=0,label="INITIAL",fontname="Courier"];
+		init -> N0x7f4326cd1018;
+
+/*START*/	N0x7f4326cd1018 [label=""];
+		N0x7f4326cd1018 -> N0x7f4326cd10f0 [label="\\t-\\n"];
+		N0x7f4326cd1018 -> N0x7f4326cd10f0 [label="\\x20"];
+		N0x7f4326cd1018 -> N0x7f4326cd1b10 [label="\""];
+		N0x7f4326cd1018 -> N0x7f4326cd11c8 [label="("];
+		N0x7f4326cd1018 -> N0x7f4326cd12a0 [label=")"];
+		N0x7f4326cd1018 -> N0x7f4326cd1600 [label="*"];
+		N0x7f4326cd1018 -> N0x7f4326cd1528 [label="+"];
+		N0x7f4326cd1018 -> N0x7f4326cd17b0 [label="/"];
+		N0x7f4326cd1018 -> N0x7f4326cd1888 [label="0"];
+		N0x7f4326cd1018 -> N0x7f4326cd1a38 [label="1-9"];
+		N0x7f4326cd1018 -> N0x7f4326cd16d8 [label="="];
+		N0x7f4326cd1018 -> N0x7f4326cd1960 [label="A-Z"];
+		N0x7f4326cd1018 -> N0x7f4326cd1960 [label="_"];
+		N0x7f4326cd1018 -> N0x7f4326cd1960 [label="a-z"];
+		N0x7f4326cd1018 -> N0x7f4326cd1378 [label="{"];
+		N0x7f4326cd1018 -> N0x7f4326cd1450 [label="}"];
+
+/*ACCEPT 1*/	N0x7f4326cd10f0 [label="[1]",peripheries=2];
+		N0x7f4326cd10f0 -> N0x7f4326cd10f0 [label="\\t-\\n"];
+		N0x7f4326cd10f0 -> N0x7f4326cd10f0 [label="\\x20"];
+
+/*ACCEPT 2*/	N0x7f4326cd11c8 [label="[2]",peripheries=2];
+
+/*ACCEPT 3*/	N0x7f4326cd12a0 [label="[3]",peripheries=2];
+
+/*ACCEPT 4*/	N0x7f4326cd1378 [label="[4]",peripheries=2];
+
+/*ACCEPT 5*/	N0x7f4326cd1450 [label="[5]",peripheries=2];
+
+/*ACCEPT 6*/	N0x7f4326cd1528 [label="[6]",peripheries=2];
+
+/*ACCEPT 7*/	N0x7f4326cd1600 [label="[7]",peripheries=2];
+
+/*ACCEPT 8*/	N0x7f4326cd16d8 [label="[8]",peripheries=2];
+
+/*STATE*/	N0x7f4326cd17b0 [label=""];
+		N0x7f4326cd17b0 -> N0x7f4326cd1cc0 [label="*"];
+		N0x7f4326cd17b0 -> N0x7f4326cd1be8 [label="/"];
+
+/*ACCEPT 15*/	N0x7f4326cd1888 [label="[15]",peripheries=2];
+		N0x7f4326cd1888 -> N0x7f4326cd2020 [label="."];
+		N0x7f4326cd1888 -> N0x7f4326cd1a38 [label="0-9"];
+		N0x7f4326cd1888 -> N0x7f4326cd1e70 [label="B"];
+		N0x7f4326cd1888 -> N0x7f4326cd1f48 [label="O"];
+		N0x7f4326cd1888 -> N0x7f4326cd1d98 [label="X"];
+		N0x7f4326cd1888 -> N0x7f4326cd1e70 [label="b"];
+		N0x7f4326cd1888 -> N0x7f4326cd1f48 [label="o"];
+		N0x7f4326cd1888 -> N0x7f4326cd1d98 [label="x"];
+
+/*ACCEPT 13*/	N0x7f4326cd1960 [label="[13]",peripheries=2];
+		N0x7f4326cd1960 -> N0x7f4326cd1960 [label="0-9"];
+		N0x7f4326cd1960 -> N0x7f4326cd1960 [label="A-Z"];
+		N0x7f4326cd1960 -> N0x7f4326cd1960 [label="_"];
+		N0x7f4326cd1960 -> N0x7f4326cd1960 [label="a-z"];
+
+/*ACCEPT 15*/	N0x7f4326cd1a38 [label="[15]",peripheries=2];
+		N0x7f4326cd1a38 -> N0x7f4326cd2020 [label="."];
+		N0x7f4326cd1a38 -> N0x7f4326cd1a38 [label="0-9"];
+
+/*STATE*/	N0x7f4326cd1b10 [label=""];
+		N0x7f4326cd1b10 -> N0x7f4326cd1b10 [label="\\0-!"];
+		N0x7f4326cd1b10 -> N0x7f4326cd20f8 [label="\""];
+		N0x7f4326cd1b10 -> N0x7f4326cd1b10 [label="#-\\xff"];
+
+/*ACCEPT 9*/	N0x7f4326cd1be8 [label="[9]",peripheries=2];
+		N0x7f4326cd1be8 -> N0x7f4326cd1be8 [label="\\0-\\t"];
+		N0x7f4326cd1be8 -> N0x7f4326cd1be8 [label="\\v-\\xff"];
+
+/*STATE*/	N0x7f4326cd1cc0 [label=""];
+		N0x7f4326cd1cc0 -> N0x7f4326cd1cc0 [label="\\0-)"];
+		N0x7f4326cd1cc0 -> N0x7f4326cd21d0 [label="*"];
+		N0x7f4326cd1cc0 -> N0x7f4326cd1cc0 [label="+-\\xff"];
+
+/*STATE*/	N0x7f4326cd1d98 [label=""];
+		N0x7f4326cd1d98 -> N0x7f4326cd22a8 [label="0-9"];
+		N0x7f4326cd1d98 -> N0x7f4326cd22a8 [label="A-F"];
+		N0x7f4326cd1d98 -> N0x7f4326cd22a8 [label="a-f"];
+
+/*STATE*/	N0x7f4326cd1e70 [label=""];
+		N0x7f4326cd1e70 -> N0x7f4326cd2380 [label="0-1"];
+
+/*STATE*/	N0x7f4326cd1f48 [label=""];
+		N0x7f4326cd1f48 -> N0x7f4326cd2458 [label="0-7"];
+
+/*STATE*/	N0x7f4326cd2020 [label=""];
+		N0x7f4326cd2020 -> N0x7f4326cd2530 [label="0-9"];
+
+/*ACCEPT 16*/	N0x7f4326cd20f8 [label="[16]",peripheries=2];
+
+/*STATE*/	N0x7f4326cd21d0 [label=""];
+		N0x7f4326cd21d0 -> N0x7f4326cd1cc0 [label="\\0-)"];
+		N0x7f4326cd21d0 -> N0x7f4326cd21d0 [label="*"];
+		N0x7f4326cd21d0 -> N0x7f4326cd1cc0 [label="+-."];
+		N0x7f4326cd21d0 -> N0x7f4326cd2608 [label="/"];
+		N0x7f4326cd21d0 -> N0x7f4326cd1cc0 [label="0-\\xff"];
+
+/*ACCEPT 10*/	N0x7f4326cd22a8 [label="[10]",peripheries=2];
+		N0x7f4326cd22a8 -> N0x7f4326cd22a8 [label="0-9"];
+		N0x7f4326cd22a8 -> N0x7f4326cd22a8 [label="A-F"];
+		N0x7f4326cd22a8 -> N0x7f4326cd22a8 [label="a-f"];
+
+/*ACCEPT 11*/	N0x7f4326cd2380 [label="[11]",peripheries=2];
+		N0x7f4326cd2380 -> N0x7f4326cd2380 [label="0-1"];
+
+/*ACCEPT 12*/	N0x7f4326cd2458 [label="[12]",peripheries=2];
+		N0x7f4326cd2458 -> N0x7f4326cd2458 [label="0-7"];
+
+/*ACCEPT 14*/	N0x7f4326cd2530 [label="[14]",peripheries=2];
+		N0x7f4326cd2530 -> N0x7f4326cd2530 [label="0-9"];
+
+/*ACCEPT 17*/	N0x7f4326cd2608 [label="[17]",peripheries=2];
+		N0x7f4326cd2608 -> N0x7f4326cd1cc0 [label="\\0-)"];
+		N0x7f4326cd2608 -> N0x7f4326cd21d0 [label="*"];
+		N0x7f4326cd2608 -> N0x7f4326cd1cc0 [label="+-\\xff"];
+}

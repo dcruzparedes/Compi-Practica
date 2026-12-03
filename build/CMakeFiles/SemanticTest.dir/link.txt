@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/SemanticTest.dir/SemanticMain.cpp.o CMakeFiles/SemanticTest.dir/Lexer.cpp.o -o SemanticTest 

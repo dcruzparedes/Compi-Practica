@@ -1,0 +1,5 @@
+/mnt/c/Users/danie/Desktop/Compiladores 1/Segundo Parcial/LexerSample1_AST/build/CMakeFiles/Lexer1.dir
+/mnt/c/Users/danie/Desktop/Compiladores 1/Segundo Parcial/LexerSample1_AST/build/CMakeFiles/ParserTest.dir
+/mnt/c/Users/danie/Desktop/Compiladores 1/Segundo Parcial/LexerSample1_AST/build/CMakeFiles/SemanticTest.dir
+/mnt/c/Users/danie/Desktop/Compiladores 1/Segundo Parcial/LexerSample1_AST/build/CMakeFiles/edit_cache.dir
+/mnt/c/Users/danie/Desktop/Compiladores 1/Segundo Parcial/LexerSample1_AST/build/CMakeFiles/rebuild_cache.dir
