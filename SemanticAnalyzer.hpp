@@ -6,12 +6,12 @@
 class SemanticAnalyzer final : public Visitor<TypeKind>
 {
 public:
-    explicit SemanticAnalyzer(const SymbolTable &symbols) : symbols_(symbols) {}
+    explicit SemanticAnalyzer( SymbolTable &symbols) : symbols_(symbols) {}
 
     bool hasErrors() const { return hasErrors_; };
 
 private:
-    const SymbolTable &symbols_;
+    SymbolTable &symbols_;
     bool hasErrors_ = false;
 
     void error(SourceLocation loc, const std::string &msg)
@@ -126,15 +126,19 @@ private:
     }
 
     // --- SENTENCIAS (Validan y devuelven TypeKind::Void) ---
-    TypeKind visitVarDecl(const VarDecl &v) override
+    TypeKind visitVarDecl(const VarDecl &d) override
     {
-        if (v.init)
+        if (d.init)
         {
-            TypeKind initType = visit(*v.init);
-            if (initType != TypeKind::Error && initType != v.type)
+            TypeKind initType = visit(*d.init);
+            if (initType != TypeKind::Error && initType != d.type)
             {
-                error(v.loc(), "Tipo incompatible en inicializacion de '" + v.name + "' (S03)");
+                error(d.loc(), "Tipo incompatible en inicializacion de '" + d.name + "' (S03)");
             }
+        }
+        if (!symbols_.declare(d.name, d.type, d.loc()))
+        {
+            error(d.loc(), "Redeclaracion de '" + d.name + "' en el mismo ambito (S02)");
         }
         return TypeKind::Void;
     }
@@ -202,10 +206,12 @@ private:
     }
     TypeKind visitBlock(const Block &b) override
     {
+        symbols_.enterScope();
         for (const auto &stmt : b.stmts)
         {
             visit(*stmt);
         }
+        symbols_.exitScope();
         return TypeKind::Void;
     }
 

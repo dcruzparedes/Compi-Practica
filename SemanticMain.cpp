@@ -1,4 +1,3 @@
-#include "SymbolCollector.hpp"
 #include "SemanticAnalyzer.hpp"
 #include <iostream>
 
@@ -22,27 +21,24 @@ int main()
         std::make_unique<IntLiteral>(SourceLocation{4, 15}, 10));
     items.push_back(std::make_unique<Assign>(SourceLocation{4, 1}, "z", std::move(comp)));
 
-    // 3. x = z + 1; (Error semántico: bool + int)
-    auto invalida = std::make_unique<BinaryExpr>(
-        SourceLocation{5, 5}, BinaryOp::Add,
-        std::make_unique<IdentExpr>(SourceLocation{5, 5}, "z"),
-        std::make_unique<IntLiteral>(SourceLocation{5, 9}, 1));
-    items.push_back(std::make_unique<Assign>(SourceLocation{5, 1}, "x", std::move(invalida)));
+    // 4. Bloque interno con scope propio: { bool x; x = true; }
+    std::vector<StmtPtr> innerStmts;
+    innerStmts.push_back(std::make_unique<VarDecl>(SourceLocation{6, 5}, TypeKind::Bool, "x", nullptr));
+    innerStmts.push_back(std::make_unique<Assign>(
+        SourceLocation{7, 5}, "x",
+        std::make_unique<BoolLiteral>(SourceLocation{7, 9}, true)));
+
+    items.push_back(std::make_unique<Block>(SourceLocation{6, 1}, std::move(innerStmts)));
 
     Program program(SourceLocation{1, 1}, std::move(items));
 
     // --- EJECUCIÓN DE LAS DOS PASADAS ---
     SymbolTable symbols;
 
-    // Primera pasada: recolectar declaraciones
-    SymbolCollector collector(symbols);
-    collector.visit(program);
-
-    // Segunda pasada: análisis semántico
     SemanticAnalyzer analyzer(symbols);
     analyzer.visit(program);
 
-    if (!collector.hasErrors() && !analyzer.hasErrors())
+    if (!analyzer.hasErrors())
     {
         std::cout << "Analisis semantico exitoso: 0 errores.\n";
     }

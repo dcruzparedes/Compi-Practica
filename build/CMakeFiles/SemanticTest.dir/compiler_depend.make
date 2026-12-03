@@ -201,7 +201,6 @@ CMakeFiles/SemanticTest.dir/SemanticMain.cpp.o: /mnt/c/Users/danie/Desktop/Compi
   /mnt/c/Users/danie/Desktop/Compiladores\ 1/Segundo\ Parcial/LexerSample1_AST/Ast.hpp \
   /mnt/c/Users/danie/Desktop/Compiladores\ 1/Segundo\ Parcial/LexerSample1_AST/Lexer.hpp \
   /mnt/c/Users/danie/Desktop/Compiladores\ 1/Segundo\ Parcial/LexerSample1_AST/SemanticAnalyzer.hpp \
-  /mnt/c/Users/danie/Desktop/Compiladores\ 1/Segundo\ Parcial/LexerSample1_AST/SymbolCollector.hpp \
   /mnt/c/Users/danie/Desktop/Compiladores\ 1/Segundo\ Parcial/LexerSample1_AST/SymbolTable.hpp \
   /mnt/c/Users/danie/Desktop/Compiladores\ 1/Segundo\ Parcial/LexerSample1_AST/Visitor.hpp \
   /usr/include/alloca.h \
@@ -922,8 +921,6 @@ CMakeFiles/SemanticTest.dir/SemanticMain.cpp.o: /mnt/c/Users/danie/Desktop/Compi
 /usr/include/c++/13/bits/stl_bvector.h:
 
 /mnt/c/Users/danie/Desktop/Compiladores\ 1/Segundo\ Parcial/LexerSample1_AST/Ast.hpp:
-
-/mnt/c/Users/danie/Desktop/Compiladores\ 1/Segundo\ Parcial/LexerSample1_AST/SymbolCollector.hpp:
 
 /usr/include/c++/13/bits/stl_tempbuf.h:
 

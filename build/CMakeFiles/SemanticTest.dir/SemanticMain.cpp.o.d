@@ -1,7 +1,7 @@
 CMakeFiles/SemanticTest.dir/SemanticMain.cpp.o: \
  /mnt/c/Users/danie/Desktop/Compiladores\ 1/Segundo\ Parcial/LexerSample1_AST/SemanticMain.cpp \
  /usr/include/stdc-predef.h \
- /mnt/c/Users/danie/Desktop/Compiladores\ 1/Segundo\ Parcial/LexerSample1_AST/SymbolCollector.hpp \
+ /mnt/c/Users/danie/Desktop/Compiladores\ 1/Segundo\ Parcial/LexerSample1_AST/SemanticAnalyzer.hpp \
  /mnt/c/Users/danie/Desktop/Compiladores\ 1/Segundo\ Parcial/LexerSample1_AST/Visitor.hpp \
  /mnt/c/Users/danie/Desktop/Compiladores\ 1/Segundo\ Parcial/LexerSample1_AST/Ast.hpp \
  /mnt/c/Users/danie/Desktop/Compiladores\ 1/Segundo\ Parcial/LexerSample1_AST/Lexer.hpp \
@@ -215,5 +215,4 @@ CMakeFiles/SemanticTest.dir/SemanticMain.cpp.o: \
  /usr/include/c++/13/bits/hashtable.h \
  /usr/include/c++/13/bits/hashtable_policy.h \
  /usr/include/c++/13/bits/node_handle.h \
- /usr/include/c++/13/bits/erase_if.h /usr/include/c++/13/iostream \
- /mnt/c/Users/danie/Desktop/Compiladores\ 1/Segundo\ Parcial/LexerSample1_AST/SemanticAnalyzer.hpp
+ /usr/include/c++/13/bits/erase_if.h /usr/include/c++/13/iostream
